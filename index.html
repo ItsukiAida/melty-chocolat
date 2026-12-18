@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>メルティ・ショコラワールド｜チョコをそろえて消す無料ブラウザゲーム</title>
-  <meta name="description" content="ショコラ工房をめぐる全8ステージのマッチ3パズル。7×7の大きな盤面でタテ・ヨコに3つそろえて消し、氷結・ギフトボックス壁・ゴールドリボンなどステージごとのギミックに挑めます。PC・スマホ対応、インストール不要・無料で遊べます。" />
+  <title>メルティ・ショコラワールド｜全8曲BGMの無料マッチ3パズル</title>
+  <meta name="description" content="ショコラ工房をめぐる全8ステージのマッチ3パズル。v3.6で音楽を一新し、ステージごとに違う全8曲のBGMを搭載しました。7×7盤面で氷結・ギフトボックス壁・ゴールドリボンに挑めます。PC・スマホ対応、インストール不要・無料で遊べます。" />
   <link rel="canonical" href="https://itsukiaida.github.io/melty-chocolat/" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#4b2612" />
   <meta name="google-site-verification" content="fKrBuff_rTne9gJJHi83a1yGWmYiQ3_LFzbGBx9xjL0" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="メルティ・ショコラワールド" />
-  <meta property="og:title" content="メルティ・ショコラワールド" />
-  <meta property="og:description" content="7×7盤面・全8ステージの無料マッチ3パズル。氷結やギフトボックス壁、リボン落としなど、ステージごとに変わるギミックで連鎖を狙おう。" />
+  <meta property="og:title" content="メルティ・ショコラワールド v3.6｜音楽一新・全8曲" />
+  <meta property="og:description" content="7×7盤面・全8ステージの無料マッチ3パズル。カフェポップス、ボサノバ、ワルツ、スウィングなど、ステージごとに違う全8曲のBGMで遊べます。" />
   <meta property="og:url" content="https://itsukiaida.github.io/melty-chocolat/" />
   <meta property="og:image" content="https://itsukiaida.github.io/melty-chocolat/melty-ogp_20261212.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -21,7 +21,7 @@
     "@context": "https://schema.org",
     "@type": "VideoGame",
     "name": "メルティ・ショコラワールド",
-    "description": "7×7盤面・全8ステージのマッチ3パズルゲームです。",
+    "description": "7×7盤面・全8ステージ、全8曲BGM搭載のマッチ3パズルゲームです。",
     "url": "https://itsukiaida.github.io/melty-chocolat/",
     "applicationCategory": "Game",
     "operatingSystem": "Web browser",
@@ -29,7 +29,6 @@
     "author": {"@type": "Person", "name": "相田樹"}
   }
   </script>
-
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&display=swap');
@@ -92,7 +91,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 16px 16px 56px;
       background-color: rgba(253, 246, 236, 0.97);
       background-image:
         radial-gradient(#e6ccb2 1.6px, transparent 1.6px),
@@ -140,8 +139,8 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 8px 10px 10px 10px;
-      gap: 6px;
+      padding: 6px 8px 48px 8px;
+      gap: 5px;
     }
 
     #board-wrapper {
@@ -218,7 +217,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 14px 14px 54px;
     }
 
     .modal-backdrop.hidden {
@@ -246,7 +245,7 @@
     <div class="choco-panel w-full max-w-[390px] rounded-3xl p-5 text-center relative">
       <!-- Top Ribbon Badge -->
       <div class="navy-pill inline-block px-3.5 py-1 rounded-full text-[11px] font-extrabold tracking-widest shadow mb-2">
-        MELTY CHOCOLAT WORLD v3.2
+        MELTY CHOCOLAT WORLD v3.6
       </div>
 
       <!-- Main Title -->
@@ -254,7 +253,7 @@
         メルティ・ショコラワールド
       </h1>
       <p class="text-xs font-bold text-[#8c522b] mt-1 mb-2.5">
-        7×7大型盤面・全8ステージ制ショコラパズル
+        7×7大型盤面・音楽一新エディション（全8曲）
       </p>
 
       <!-- Original 6 Chocolat Mascots Preview -->
@@ -298,7 +297,7 @@
       </div>
 
       <p class="text-[10px] font-bold text-[#9c6644]/80 mt-3">
-        © 2026 相田樹（ゲーム v3.2）<br>このゲームはブラウザの中だけで動作します。名前の登録はなく、得点や設定が外部に送信されることはありません。
+        © 2026 相田樹（ゲーム v3.6）<br>このゲームはブラウザの中だけで動作します。名前の登録はなく、得点や設定が外部に送信されることはありません。
       </p>
     </div>
   </section>
@@ -308,32 +307,46 @@
   <!-- ========================================================= -->
   <main id="game-screen" aria-label="パズルプレイ画面">
     <!-- Top HUD -->
-    <header class="w-full flex flex-col gap-1.5 shrink-0">
-      <!-- Row 1: Stage Title + Compact Action Pills -->
-      <div class="flex items-center justify-between gap-1 bg-[#fffdf9]/95 border border-[#d4af37] rounded-xl px-2.5 py-1 shadow-xs">
-        <div class="flex items-center gap-1.5 min-w-0">
+    <header class="w-full flex flex-col gap-1 shrink-0">
+      <!-- Row 1: Stage Title + Compact Action Pills (BGM + SE toggles) -->
+      <div class="flex items-center justify-between gap-1 bg-[#fffdf9]/95 border border-[#d4af37] rounded-xl px-2 py-1 shadow-xs">
+        <div class="flex items-center gap-1 min-w-0">
           <span id="hud-stage-badge" class="navy-pill shrink-0 px-2 py-0.5 rounded-lg font-black text-[10px]">
             ST.1/8
           </span>
-          <span id="hud-stage-name" class="font-extrabold text-xs text-[#3e2212] truncate">
+          <span id="hud-stage-name" class="font-extrabold text-[11px] sm:text-xs text-[#3e2212] truncate">
             カカオ豆の焙煎エリア
           </span>
         </div>
 
         <div class="flex items-center gap-1 shrink-0">
-          <button type="button" id="hud-diff-pill" class="btn-3d px-2 py-0.5 rounded-lg bg-[#f8ede0] border border-[#d4af37] text-[10px] font-extrabold text-[#4b2612]">
-            🍫 標準
+          <button type="button" id="hud-diff-pill" class="btn-3d px-1.5 py-0.5 rounded-lg bg-[#f8ede0] border border-[#d4af37] text-[10px] font-extrabold text-[#4b2612]">
+            🍫標準
+          </button>
+          <button type="button" id="hud-bgm-btn" class="btn-3d px-1.5 py-0.5 rounded-lg bg-[#f8ede0] border border-[#d4af37] text-[10px] font-extrabold text-[#3e2212]" title="BGM ON/OFF">
+            🎵
+          </button>
+          <button type="button" id="hud-sound-btn" class="btn-3d px-1.5 py-0.5 rounded-lg bg-[#f8ede0] border border-[#d4af37] text-[10px]" title="効果音 ON/OFF">
+            🔊
           </button>
           <button type="button" id="hud-dex-btn" class="btn-3d px-1.5 py-0.5 rounded-lg bg-[#f8ede0] border border-[#d4af37] text-[10px] font-extrabold text-[#3e2212]" title="ショコラ図鑑">
             📖<span id="hud-dex-count" class="ml-0.5 text-[9px]">0/6</span>
           </button>
-          <button type="button" id="hud-sound-btn" class="btn-3d px-1.5 py-0.5 rounded-lg bg-[#f8ede0] border border-[#d4af37] text-[11px]" title="効果音切替">
-            🔊
-          </button>
-          <button type="button" id="hud-help-btn" class="btn-3d px-1.5 py-0.5 rounded-lg bg-[#f8ede0] border border-[#d4af37] text-[11px] font-black text-[#3e2212]" title="あそびかた">
+          <button type="button" id="hud-help-btn" class="btn-3d px-1.5 py-0.5 rounded-lg bg-[#f8ede0] border border-[#d4af37] text-[10px] font-black text-[#3e2212]" title="あそびかた">
             ?
           </button>
         </div>
+      </div>
+
+      <!-- Now Playing Soft BGM Badge Bar + Next Song Preview Mini Button -->
+      <div class="flex items-center justify-between gap-1.5 px-2 py-0.5 rounded-lg bg-[#f6e8d5]/95 border border-[#e0c198] text-[10px] font-extrabold text-[#6b3e1e]">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <span id="hud-bgm-badge" class="truncate">🎵 ショコラ・モーニング</span>
+          <span id="hud-bgm-area" class="shrink-0 text-[9px] font-bold text-[#8c583a] bg-[#fff8ee] px-1.5 py-0.2 rounded border border-[#e0c198]">ST.1</span>
+        </div>
+        <button type="button" id="btn-next-bgm" class="btn-3d shrink-0 px-2 py-0.5 rounded-md bg-[#1b2a4a] text-[#f8ecc2] border border-[#d4af37] text-[9px] font-extrabold whitespace-nowrap">
+          ♪ 次の曲を試聴
+        </button>
       </div>
 
       <!-- Row 2: Score/Target | Remaining Moves | Order & Ribbon Quotas (Zero-overlap 360px safe) -->
@@ -406,7 +419,7 @@
       <div class="flex items-center justify-between pb-2 border-b border-[#e3c5a8]">
         <div>
           <h2 class="text-lg font-black text-[#3e2212]">🗺️ ステージ選択（全8ステージ）</h2>
-          <p class="text-[11px] font-bold text-[#8c522b]">7×7盤面の各エリアギミックに挑んで★3を目指そう！</p>
+          <p class="text-[11px] font-bold text-[#8c522b]">全ステージ完全新曲BGM（計8曲）搭載！</p>
         </div>
         <button type="button" id="btn-toggle-unlock-all" class="btn-3d px-2 py-1 rounded-lg bg-[#f2e2d0] border border-[#d4af37] text-[10px] font-extrabold text-[#4b2612]">
           🔓 全開放切替
@@ -455,6 +468,19 @@
             隣り合うショコラをスワイプ（またはタップ選択）で入れ替えて、タテ・ヨコに<strong>3つ以上</strong>そろえよう！<br>
             のこり手数以内に<strong>目標スコア</strong>と<strong>注文ノルマ</strong>をすべて達成するとステージクリア！
           </p>
+        </div>
+
+        <div class="bg-[#fffdf9] rounded-2xl p-3 border border-[#e3c5a8] space-y-1">
+          <div class="font-black text-sm text-[#1b2a4a]">🎵 全8曲 新BGMラインナップ（ノイズゼロ）</div>
+          <p>• <strong>ST.1：</strong>ショコラ・モーニング（カフェポップス Cmaj7）</p>
+          <p>• <strong>ST.2：</strong>キャラメル・ボサノバ（ボサノバ Fmaj7）</p>
+          <p>• <strong>ST.3：</strong>ミント・スパークル（フルート＆ベル Gmaj7）</p>
+          <p>• <strong>ST.4：</strong>フロスティ・ワルツ（幻想新ワルツ Dmaj7）</p>
+          <p>• <strong>ST.5：</strong>リボン・パレード（マリンバ行進曲 Bbmaj7）</p>
+          <p>• <strong>ST.6：</strong>ゴールド・スウィング（スウィングジャズ Amaj7）</p>
+          <p>• <strong>ST.7：</strong>ベルベット・トワイライト（ラウンジ Ebmaj7）</p>
+          <p>• <strong>ST.8：</strong>メルティ・グランドフィナーレ（祝祭合奏 Gmaj7）</p>
+          <p class="text-[10px] text-[#8c583a] pt-1">※上部の<strong>♪ 次の曲を試聴</strong>ボタンでいつでも聴き比べできます！</p>
         </div>
 
         <div class="bg-[#fffdf9] rounded-2xl p-3 border border-[#e3c5a8] space-y-1.5">
@@ -544,21 +570,528 @@
       'use strict';
 
       // =========================================================
-      // 1. WEB AUDIO API SOUND SYNTHESIZER
+      // 1. RICH MODERN CAFE-POP / BOSSA / SWING AUDIO ENGINE (v3.6)
+      //    ZERO noise bursts, ZERO hi-hats, ZERO ticking clicks!
+      //    Uses warm FM-like EP, marimba, flute, bell, warm bass,
+      //    soft round kick, and woody brush rimshot.
       // =========================================================
-      class SoundEngine {
+      class RichMusicEngine {
         constructor() {
           this.ctx = null;
-          this.enabled = true;
+          this.masterGain = null;
+          this.enabled = true;      // SFX toggle
+          this.bgmEnabled = true;   // BGM toggle
+          this.bgmPlaying = false;
+          this.bgmTimer = null;
+          this.bgmStep = 0;
+          this.currentTrackIndex = 0;
+
+          // 8 completely newly composed rich tracks (major7 / 9th voicings)
+          this.tracks = [
+            // ST.1: ショコラ・モーニング (Cafe Pop, Cmaj7, 4/4, 118 BPM)
+            {
+              id: 0,
+              name: 'ショコラ・モーニング',
+              shortName: 'モーニング',
+              genre: 'カフェポップス',
+              areaLabel: 'ST.1',
+              bpm: 118,
+              subdivision: 2, // eighth notes
+              stepsPerLoop: 64,
+              style: 'cafepop',
+              melody: [
+                // Cmaj9
+                76, 0, 74, 72, 79, 0, 76, 0,
+                // Am9
+                72, 0, 74, 76, 71, 0, 0, 0,
+                // Fmaj7
+                72, 0, 76, 0, 81, 0, 79, 77,
+                // G13
+                76, 0, 74, 0, 71, 0, 0, 0,
+                // Cmaj9
+                83, 0, 79, 0, 76, 74, 72, 0,
+                // A7(b9) -> Am9 feel
+                72, 0, 76, 0, 81, 0, 79, 0,
+                // Dm9 -> G9
+                77, 0, 76, 74, 72, 0, 74, 76,
+                // Cmaj9
+                72, 0, 0, 0, 76, 0, 79, 0
+              ],
+              counter: [
+                67, 0, 0, 0, 71, 0, 0, 0,
+                64, 0, 0, 0, 67, 0, 0, 0,
+                65, 0, 0, 0, 69, 0, 0, 0,
+                62, 0, 0, 0, 67, 0, 0, 0,
+                67, 0, 0, 0, 71, 0, 0, 0,
+                64, 0, 0, 0, 69, 0, 0, 0,
+                65, 0, 0, 0, 62, 0, 0, 0,
+                64, 0, 0, 0, 67, 0, 0, 0
+              ],
+              bass: [
+                48, 0, 0, 48, 55, 0, 52, 0,
+                45, 0, 0, 45, 52, 0, 48, 0,
+                41, 0, 0, 41, 48, 0, 45, 0,
+                43, 0, 0, 43, 50, 0, 47, 0,
+                48, 0, 0, 48, 55, 0, 52, 0,
+                45, 0, 0, 45, 52, 0, 48, 0,
+                50, 0, 0, 45, 43, 0, 50, 0,
+                48, 0, 0, 48, 55, 0, 48, 0
+              ],
+              chords: [
+                [60, 64, 67, 71], // Cmaj7
+                [57, 60, 64, 67], // Am7
+                [53, 57, 60, 64], // Fmaj7
+                [55, 59, 62, 65], // G7
+                [60, 64, 67, 71], // Cmaj7
+                [57, 60, 64, 67], // Am7
+                [50, 53, 57, 60], // Dm7
+                [60, 64, 67, 71]  // Cmaj7
+              ]
+            },
+
+            // ST.2: キャラメル・ボサノバ (Bossa Nova, Fmaj7, 4/4, 126 BPM)
+            {
+              id: 1,
+              name: 'キャラメル・ボサノバ',
+              shortName: 'ボサノバ',
+              genre: 'ボサノバ',
+              areaLabel: 'ST.2',
+              bpm: 126,
+              subdivision: 2,
+              stepsPerLoop: 64,
+              style: 'bossa',
+              melody: [
+                // Fmaj9
+                72, 0, 0, 74, 76, 0, 72, 0,
+                // Gm9
+                74, 0, 0, 70, 67, 0, 69, 0,
+                // C9
+                70, 0, 0, 72, 74, 0, 70, 0,
+                // Fmaj9
+                69, 0, 0, 0, 72, 0, 76, 0,
+                // Dm9
+                77, 0, 0, 76, 74, 0, 72, 0,
+                // Gm9
+                70, 0, 0, 74, 77, 0, 74, 0,
+                // C13
+                72, 0, 0, 70, 67, 0, 69, 70,
+                // Fmaj9
+                69, 0, 0, 0, 0, 0, 0, 0
+              ],
+              counter: [
+                64, 0, 69, 0, 0, 64, 0, 67,
+                62, 0, 65, 0, 0, 62, 0, 65,
+                64, 0, 67, 0, 0, 64, 0, 67,
+                64, 0, 69, 0, 0, 65, 0, 69,
+                60, 0, 65, 0, 0, 60, 0, 64,
+                62, 0, 65, 0, 0, 62, 0, 65,
+                64, 0, 67, 0, 0, 62, 0, 64,
+                64, 0, 69, 0, 0, 0, 0, 0
+              ],
+              bass: [
+                41, 0, 0, 48, 41, 0, 0, 45,
+                43, 0, 0, 50, 43, 0, 0, 46,
+                48, 0, 0, 43, 48, 0, 0, 43,
+                41, 0, 0, 48, 41, 0, 45, 0,
+                50, 0, 0, 45, 50, 0, 0, 45,
+                43, 0, 0, 50, 43, 0, 0, 46,
+                48, 0, 0, 43, 48, 0, 45, 0,
+                41, 0, 0, 48, 41, 0, 0, 0
+              ],
+              chords: [
+                [53, 57, 60, 64], // Fmaj7
+                [55, 58, 62, 65], // Gm7
+                [52, 55, 58, 62], // C9
+                [53, 57, 60, 64], // Fmaj7
+                [50, 53, 57, 60], // Dm7
+                [55, 58, 62, 65], // Gm7
+                [52, 55, 58, 62], // C9
+                [53, 57, 60, 64]  // Fmaj7
+              ]
+            },
+
+            // ST.3: ミント・スパークル (Flute & Bell, Gmaj7, 4/4, 120 BPM)
+            {
+              id: 2,
+              name: 'ミント・スパークル',
+              shortName: 'スパークル',
+              genre: 'フルート＆ベル',
+              areaLabel: 'ST.3',
+              bpm: 120,
+              subdivision: 2,
+              stepsPerLoop: 64,
+              style: 'sparkle',
+              melody: [
+                // Gmaj7
+                79, 0, 83, 86, 83, 0, 78, 0,
+                // Em9
+                76, 0, 79, 83, 79, 0, 74, 0,
+                // Cmaj9
+                72, 0, 76, 79, 83, 0, 79, 76,
+                // D9sus4 -> D9
+                74, 0, 76, 78, 81, 0, 0, 0,
+                // Gmaj7
+                86, 0, 83, 0, 79, 0, 78, 79,
+                // Em9
+                76, 0, 79, 0, 83, 0, 79, 0,
+                // Am9 -> D9
+                84, 0, 83, 81, 79, 0, 78, 76,
+                // Gmaj7
+                79, 0, 0, 0, 83, 0, 79, 0
+              ],
+              counter: [
+                71, 0, 74, 0, 78, 0, 74, 0,
+                71, 0, 74, 0, 76, 0, 71, 0,
+                67, 0, 71, 0, 76, 0, 71, 0,
+                69, 0, 72, 0, 74, 0, 72, 0,
+                71, 0, 74, 0, 78, 0, 74, 0,
+                71, 0, 74, 0, 76, 0, 71, 0,
+                72, 0, 76, 0, 74, 0, 72, 0,
+                71, 0, 74, 0, 79, 0, 0, 0
+              ],
+              bass: [
+                43, 0, 50, 0, 47, 0, 50, 0,
+                40, 0, 47, 0, 43, 0, 47, 0,
+                48, 0, 55, 0, 52, 0, 55, 0,
+                50, 0, 45, 0, 42, 0, 45, 0,
+                43, 0, 50, 0, 47, 0, 50, 0,
+                40, 0, 47, 0, 43, 0, 47, 0,
+                45, 0, 52, 0, 50, 0, 45, 0,
+                43, 0, 50, 0, 43, 0, 0, 0
+              ],
+              chords: [
+                [55, 59, 62, 66], // Gmaj7
+                [52, 55, 59, 62], // Em7
+                [60, 64, 67, 71], // Cmaj7
+                [50, 54, 57, 60], // D7
+                [55, 59, 62, 66], // Gmaj7
+                [52, 55, 59, 62], // Em7
+                [57, 60, 64, 67], // Am7
+                [55, 59, 62, 66]  // Gmaj7
+              ]
+            },
+
+            // ST.4: フロスティ・ワルツ (Elegant New Waltz, Dmaj7, 3/4, 114 BPM)
+            {
+              id: 3,
+              name: 'フロスティ・ワルツ',
+              shortName: 'フロスティ',
+              genre: '新ワルツ',
+              areaLabel: 'ST.4',
+              bpm: 114,
+              subdivision: 2,
+              stepsPerLoop: 48,
+              style: 'waltz',
+              melody: [
+                78, 0, 81, 0, 85, 0,
+                83, 0, 81, 0, 78, 0,
+                79, 0, 76, 0, 74, 76,
+                78, 0, 0, 0, 73, 0,
+                74, 0, 78, 0, 81, 0,
+                83, 0, 81, 0, 79, 0,
+                78, 0, 76, 0, 73, 76,
+                74, 0, 0, 0, 0, 0
+              ],
+              counter: [
+                66, 0, 69, 0, 73, 0,
+                67, 0, 71, 0, 74, 0,
+                64, 0, 67, 0, 71, 0,
+                66, 0, 69, 0, 73, 0,
+                62, 0, 66, 0, 69, 0,
+                67, 0, 71, 0, 74, 0,
+                64, 0, 67, 0, 69, 0,
+                62, 0, 66, 0, 69, 0
+              ],
+              bass: [
+                50, 0, 0, 0, 0, 0,
+                47, 0, 0, 0, 0, 0,
+                43, 0, 0, 0, 0, 0,
+                49, 0, 0, 0, 0, 0,
+                50, 0, 0, 0, 0, 0,
+                43, 0, 0, 0, 0, 0,
+                45, 0, 0, 0, 0, 0,
+                50, 0, 0, 0, 0, 0
+              ],
+              chords: [
+                [50, 54, 57, 61], // Dmaj7
+                [54, 59, 62, 66], // Bm7
+                [55, 59, 62, 66], // Gmaj7
+                [52, 55, 57, 61], // A7
+                [50, 54, 57, 61], // Dmaj7
+                [55, 59, 62, 66], // Gmaj7
+                [52, 55, 57, 61], // A7
+                [50, 54, 57, 61]  // Dmaj7
+              ]
+            },
+
+            // ST.5: リボン・パレード (Bouncy Marimba & Piano March, Bbmaj7, 4/4, 122 BPM)
+            {
+              id: 4,
+              name: 'リボン・パレード',
+              shortName: 'パレード',
+              genre: 'マリンバ行進曲',
+              areaLabel: 'ST.5',
+              bpm: 122,
+              subdivision: 2,
+              stepsPerLoop: 64,
+              style: 'parade',
+              melody: [
+                // Bbmaj7
+                70, 0, 74, 77, 81, 0, 79, 77,
+                // Gm7
+                74, 0, 70, 0, 74, 0, 77, 0,
+                // Ebmaj7
+                75, 0, 79, 82, 79, 0, 75, 0,
+                // F9
+                77, 0, 74, 0, 72, 0, 0, 0,
+                // Bbmaj7
+                82, 0, 81, 79, 77, 0, 74, 0,
+                // Gm7 -> Cm7
+                75, 0, 74, 72, 70, 0, 72, 0,
+                // F13
+                74, 0, 72, 0, 69, 0, 72, 74,
+                // Bbmaj7
+                70, 0, 0, 0, 74, 0, 70, 0
+              ],
+              counter: [
+                62, 0, 65, 0, 69, 0, 65, 0,
+                62, 0, 67, 0, 65, 0, 62, 0,
+                63, 0, 67, 0, 70, 0, 67, 0,
+                60, 0, 63, 0, 65, 0, 63, 0,
+                62, 0, 65, 0, 69, 0, 65, 0,
+                63, 0, 67, 0, 62, 0, 65, 0,
+                60, 0, 63, 0, 65, 0, 60, 0,
+                62, 0, 65, 0, 70, 0, 0, 0
+              ],
+              bass: [
+                46, 0, 53, 0, 50, 0, 53, 0,
+                43, 0, 50, 0, 46, 0, 50, 0,
+                51, 0, 55, 0, 46, 0, 55, 0,
+                41, 0, 48, 0, 45, 0, 48, 0,
+                46, 0, 53, 0, 50, 0, 53, 0,
+                43, 0, 46, 0, 48, 0, 51, 0,
+                41, 0, 48, 0, 45, 0, 48, 0,
+                46, 0, 53, 0, 46, 0, 0, 0
+              ],
+              chords: [
+                [50, 53, 58, 62], // Bbmaj7
+                [50, 55, 58, 62], // Gm7
+                [51, 55, 58, 62], // Ebmaj7
+                [53, 57, 60, 63], // F7
+                [50, 53, 58, 62], // Bbmaj7
+                [48, 51, 55, 58], // Cm7
+                [53, 57, 60, 63], // F7
+                [50, 53, 58, 62]  // Bbmaj7
+              ]
+            },
+
+            // ST.6: ゴールド・スウィング (Swinging Jazz, Amaj7, 4/4, 132 BPM)
+            {
+              id: 5,
+              name: 'ゴールド・スウィング',
+              shortName: 'スウィング',
+              genre: 'スウィングジャズ',
+              areaLabel: 'ST.6',
+              bpm: 132,
+              subdivision: 2,
+              stepsPerLoop: 64,
+              style: 'swing',
+              swingRatio: 0.24, // bouncy jazz triplet feel
+              melody: [
+                // Amaj7
+                73, 0, 76, 80, 78, 0, 76, 0,
+                // F#m7
+                73, 0, 76, 0, 81, 0, 78, 0,
+                // Bm9
+                76, 0, 74, 73, 71, 0, 74, 0,
+                // E13
+                76, 0, 73, 0, 71, 0, 0, 0,
+                // Amaj7
+                80, 0, 81, 80, 76, 0, 73, 0,
+                // Dmaj7
+                78, 0, 76, 73, 71, 0, 69, 0,
+                // Bm7 -> E9
+                74, 0, 76, 78, 76, 0, 71, 73,
+                // Amaj7
+                69, 0, 0, 0, 73, 0, 76, 0
+              ],
+              counter: [
+                64, 0, 68, 0, 69, 0, 64, 0,
+                61, 0, 64, 0, 66, 0, 61, 0,
+                62, 0, 66, 0, 69, 0, 62, 0,
+                64, 0, 68, 0, 71, 0, 64, 0,
+                64, 0, 68, 0, 69, 0, 64, 0,
+                66, 0, 69, 0, 73, 0, 66, 0,
+                62, 0, 66, 0, 64, 0, 68, 0,
+                64, 0, 68, 0, 73, 0, 0, 0
+              ],
+              bass: [
+                45, 0, 49, 0, 52, 0, 54, 0, // Walking bass!
+                42, 0, 45, 0, 49, 0, 47, 0,
+                47, 0, 50, 0, 54, 0, 52, 0,
+                52, 0, 47, 0, 49, 0, 51, 0,
+                45, 0, 49, 0, 52, 0, 54, 0,
+                50, 0, 54, 0, 57, 0, 54, 0,
+                47, 0, 50, 0, 52, 0, 47, 0,
+                45, 0, 52, 0, 45, 0, 0, 0
+              ],
+              chords: [
+                [57, 61, 64, 68], // Amaj7
+                [54, 57, 61, 64], // F#m7
+                [50, 54, 57, 61], // Bm7
+                [52, 56, 59, 62], // E7
+                [57, 61, 64, 68], // Amaj7
+                [50, 54, 57, 61], // Dmaj7
+                [50, 54, 57, 61], // Bm7
+                [57, 61, 64, 68]  // Amaj7
+              ]
+            },
+
+            // ST.7: ベルベット・トワイライト (Smooth Lounge, Ebmaj7, 4/4, 96 BPM)
+            {
+              id: 6,
+              name: 'ベルベット・トワイライト',
+              shortName: 'トワイライト',
+              genre: 'ラウンジ',
+              areaLabel: 'ST.7',
+              bpm: 96,
+              subdivision: 2,
+              stepsPerLoop: 64,
+              style: 'lounge',
+              melody: [
+                // Ebmaj9
+                75, 0, 79, 0, 82, 0, 79, 77,
+                // Cm9
+                75, 0, 72, 0, 74, 0, 75, 0,
+                // Abmaj9
+                77, 0, 75, 0, 72, 0, 70, 0,
+                // Bb9sus4
+                72, 0, 74, 0, 75, 0, 0, 0,
+                // Ebmaj9
+                82, 0, 79, 0, 77, 0, 75, 0,
+                // Cm9
+                79, 0, 75, 0, 72, 0, 74, 0,
+                // Fm9 -> Bb13
+                77, 0, 75, 0, 74, 0, 70, 74,
+                // Ebmaj9
+                75, 0, 0, 0, 79, 0, 0, 0
+              ],
+              counter: [
+                67, 0, 0, 0, 70, 0, 0, 0,
+                63, 0, 0, 0, 67, 0, 0, 0,
+                63, 0, 0, 0, 68, 0, 0, 0,
+                65, 0, 0, 0, 68, 0, 0, 0,
+                67, 0, 0, 0, 70, 0, 0, 0,
+                63, 0, 0, 0, 67, 0, 0, 0,
+                65, 0, 0, 0, 62, 0, 0, 0,
+                67, 0, 0, 0, 70, 0, 0, 0
+              ],
+              bass: [
+                51, 0, 0, 0, 46, 0, 0, 0,
+                48, 0, 0, 0, 43, 0, 0, 0,
+                44, 0, 0, 0, 51, 0, 0, 0,
+                46, 0, 0, 0, 53, 0, 0, 0,
+                51, 0, 0, 0, 46, 0, 0, 0,
+                48, 0, 0, 0, 43, 0, 0, 0,
+                41, 0, 0, 0, 46, 0, 0, 0,
+                51, 0, 0, 0, 46, 0, 0, 0
+              ],
+              chords: [
+                [55, 58, 62, 63], // Ebmaj7
+                [55, 58, 60, 63], // Cm7
+                [56, 60, 63, 67], // Abmaj7
+                [53, 56, 58, 62], // Bb9
+                [55, 58, 62, 63], // Ebmaj7
+                [55, 58, 60, 63], // Cm7
+                [53, 56, 60, 63], // Fm7
+                [55, 58, 62, 63]  // Ebmaj7
+              ]
+            },
+
+            // ST.8: メルティ・グランドフィナーレ (Full Celebratory Ensemble, Gmaj7, 4/4, 126 BPM)
+            {
+              id: 7,
+              name: 'メルティ・グランドフィナーレ',
+              shortName: 'フィナーレ',
+              genre: '祝祭合奏',
+              areaLabel: 'ST.8',
+              bpm: 126,
+              subdivision: 2,
+              stepsPerLoop: 64,
+              style: 'finale',
+              melody: [
+                // Gmaj9
+                79, 0, 78, 79, 83, 0, 86, 0,
+                // D/F#
+                81, 0, 78, 0, 81, 0, 83, 0,
+                // Em9
+                83, 0, 79, 0, 76, 0, 79, 83,
+                // Cmaj9
+                84, 0, 83, 0, 79, 0, 76, 0,
+                // G/B
+                79, 0, 83, 0, 86, 0, 83, 0,
+                // Am9
+                84, 0, 81, 0, 76, 0, 79, 0,
+                // D13
+                81, 0, 79, 0, 78, 0, 74, 78,
+                // Gmaj9
+                79, 0, 83, 0, 86, 0, 79, 0
+              ],
+              counter: [
+                71, 0, 74, 0, 78, 0, 74, 0,
+                69, 0, 74, 0, 78, 0, 74, 0,
+                71, 0, 74, 0, 76, 0, 71, 0,
+                72, 0, 76, 0, 79, 0, 76, 0,
+                71, 0, 74, 0, 79, 0, 74, 0,
+                72, 0, 76, 0, 79, 0, 76, 0,
+                69, 0, 72, 0, 74, 0, 72, 0,
+                71, 0, 74, 0, 79, 0, 0, 0
+              ],
+              bass: [
+                43, 0, 50, 0, 47, 0, 50, 0,
+                42, 0, 50, 0, 45, 0, 50, 0,
+                40, 0, 47, 0, 43, 0, 47, 0,
+                48, 0, 55, 0, 52, 0, 55, 0,
+                47, 0, 55, 0, 50, 0, 55, 0,
+                45, 0, 52, 0, 48, 0, 52, 0,
+                50, 0, 45, 0, 42, 0, 45, 0,
+                43, 0, 50, 0, 55, 0, 43, 0
+              ],
+              chords: [
+                [55, 59, 62, 66], // Gmaj7
+                [54, 57, 62, 66], // D/F#
+                [52, 55, 59, 62], // Em7
+                [60, 64, 67, 71], // Cmaj7
+                [55, 59, 62, 66], // G/B
+                [57, 60, 64, 67], // Am7
+                [50, 54, 57, 60], // D7
+                [55, 59, 62, 66]  // Gmaj7
+              ]
+            }
+          ];
+        }
+
+        getTrackIndexForStage(stageId) {
+          return Math.max(0, Math.min(this.tracks.length - 1, stageId - 1));
+        }
+
+        getCurrentTrack() {
+          return this.tracks[this.currentTrackIndex] || this.tracks[0];
+        }
+
+        midiToFreq(m) {
+          return 440 * Math.pow(2, (m - 69) / 12);
         }
 
         ensureContext() {
-          if (!this.enabled) return;
           try {
             if (!this.ctx) {
               const AudioCtx = window.AudioContext || window.webkitAudioContext;
               if (AudioCtx) {
                 this.ctx = new AudioCtx();
+                this.masterGain = this.ctx.createGain();
+                this.masterGain.gain.value = 0.92;
+                this.masterGain.connect(this.ctx.destination);
               }
             }
             if (this.ctx && this.ctx.state === 'suspended') {
@@ -567,102 +1100,404 @@
           } catch (e) {}
         }
 
-        playTone(freq, type = 'sine', duration = 0.14, gainVal = 0.12, delay = 0) {
+        setTrackForStage(stageId) {
+          const nextIdx = this.getTrackIndexForStage(stageId);
+          if (nextIdx !== this.currentTrackIndex) {
+            this.currentTrackIndex = nextIdx;
+            this.bgmStep = 0;
+            if (this.bgmPlaying) {
+              this.restartBGMTimer();
+            }
+          }
+          return this.getCurrentTrack();
+        }
+
+        nextTrackPreview() {
+          this.ensureContext();
+          this.currentTrackIndex = (this.currentTrackIndex + 1) % this.tracks.length;
+          this.bgmStep = 0;
+          if (!this.bgmEnabled) this.bgmEnabled = true;
+          this.bgmPlaying = true;
+          this.restartBGMTimer();
+          return this.getCurrentTrack();
+        }
+
+        restartBGMTimer() {
+          if (this.bgmTimer) {
+            clearTimeout(this.bgmTimer);
+            this.bgmTimer = null;
+          }
+          const scheduleNext = () => {
+            if (!this.bgmPlaying || !this.bgmEnabled) return;
+            const track = this.getCurrentTrack();
+            const baseStepMs = (60 / track.bpm / track.subdivision) * 1000;
+            // Apply subtle jazz swing delay on odd steps for ST.6!
+            let delayMs = baseStepMs;
+            if (track.swingRatio) {
+              delayMs = this.bgmStep % 2 === 0
+                ? baseStepMs * (1 + track.swingRatio)
+                : baseStepMs * (1 - track.swingRatio);
+            }
+            if (this.ctx && this.ctx.state === 'running') {
+              this.playBGMStep(track, this.bgmStep);
+            }
+            this.bgmStep = (this.bgmStep + 1) % track.stepsPerLoop;
+            this.bgmTimer = setTimeout(scheduleNext, delayMs);
+          };
+          scheduleNext();
+        }
+
+        startBGM() {
+          if (!this.bgmEnabled) return;
+          this.ensureContext();
+          if (!this.ctx || this.bgmPlaying) return;
+          this.bgmPlaying = true;
+          this.restartBGMTimer();
+        }
+
+        stopBGM() {
+          this.bgmPlaying = false;
+          if (this.bgmTimer) {
+            clearTimeout(this.bgmTimer);
+            this.bgmTimer = null;
+          }
+        }
+
+        toggleBGM() {
+          this.bgmEnabled = !this.bgmEnabled;
+          if (this.bgmEnabled) {
+            this.ensureContext();
+            this.startBGM();
+          } else {
+            this.stopBGM();
+          }
+          return this.bgmEnabled;
+        }
+
+        // ---- Rich Instrument Synthesizers (No Noise / No Hi-Hats) ----
+
+        // 1. Soft Round Kick (Warm low sine thump)
+        playSoftKick(gainVal = 0.08) {
+          if (!this.ctx || !this.masterGain) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(118, now);
+          osc.frequency.exponentialRampToValueAtTime(42, now + 0.11);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(gainVal, now + 0.008);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.15);
+          osc.connect(g);
+          g.connect(this.masterGain);
+          osc.start(now);
+          osc.stop(now + 0.17);
+        }
+
+        // 2. Soft Woody Brush Rim (Warm mid-low triangle tap, zero high-end hiss)
+        playWoodRim(gainVal = 0.025) {
+          if (!this.ctx || !this.masterGain) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(210, now + 0.032);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(gainVal, now + 0.004);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
+          osc.connect(g);
+          g.connect(this.masterGain);
+          osc.start(now);
+          osc.stop(now + 0.055);
+        }
+
+        // 3. Electric Piano (Warm fundamental + soft 2nd harmonic)
+        playEP(freq, duration = 0.45, gainVal = 0.024) {
+          if (!this.ctx || !this.masterGain) return;
+          const now = this.ctx.currentTime;
+          const osc1 = this.ctx.createOscillator();
+          const osc2 = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc1.type = 'sine';
+          osc2.type = 'triangle';
+          osc1.frequency.setValueAtTime(freq, now);
+          osc2.frequency.setValueAtTime(freq * 2, now);
+          const g2 = this.ctx.createGain();
+          g2.gain.value = 0.22;
+
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(gainVal, now + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc1.connect(g);
+          osc2.connect(g2);
+          g2.connect(g);
+          g.connect(this.masterGain);
+          osc1.start(now);
+          osc2.start(now);
+          osc1.stop(now + duration + 0.03);
+          osc2.stop(now + duration + 0.03);
+        }
+
+        // 4. Warm Marimba (Woody rounded bounce)
+        playMarimba(freq, duration = 0.28, gainVal = 0.042) {
+          if (!this.ctx || !this.masterGain) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(gainVal, now + 0.007);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+          osc.connect(g);
+          g.connect(this.masterGain);
+          osc.start(now);
+          osc.stop(now + duration + 0.03);
+        }
+
+        // 5. Soft Flute / Lead Synth
+        playFlute(freq, duration = 0.42, gainVal = 0.038) {
+          if (!this.ctx || !this.masterGain) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(gainVal, now + 0.035);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+          osc.connect(g);
+          g.connect(this.masterGain);
+          osc.start(now);
+          osc.stop(now + duration + 0.03);
+        }
+
+        // 6. Sparkling Soft Bell
+        playBell(freq, duration = 0.65, gainVal = 0.038) {
+          if (!this.ctx || !this.masterGain) return;
+          const now = this.ctx.currentTime;
+          const osc1 = this.ctx.createOscillator();
+          const osc2 = this.ctx.createOscillator();
+          const g1 = this.ctx.createGain();
+          const g2 = this.ctx.createGain();
+          osc1.type = 'sine';
+          osc2.type = 'sine';
+          osc1.frequency.setValueAtTime(freq, now);
+          osc2.frequency.setValueAtTime(freq * 2, now);
+
+          g1.gain.setValueAtTime(0.0001, now);
+          g1.gain.linearRampToValueAtTime(gainVal, now + 0.01);
+          g1.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          g2.gain.setValueAtTime(0.0001, now);
+          g2.gain.linearRampToValueAtTime(gainVal * 0.25, now + 0.01);
+          g2.gain.exponentialRampToValueAtTime(0.0001, now + duration * 0.55);
+
+          osc1.connect(g1);
+          osc2.connect(g2);
+          g1.connect(this.masterGain);
+          g2.connect(this.masterGain);
+          osc1.start(now);
+          osc2.start(now);
+          osc1.stop(now + duration + 0.03);
+          osc2.stop(now + duration + 0.03);
+        }
+
+        // 7. Warm Upright / Synth Bass
+        playBass(freq, duration = 0.34, gainVal = 0.072) {
+          if (!this.ctx || !this.masterGain) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(gainVal, now + 0.016);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+          osc.connect(g);
+          g.connect(this.masterGain);
+          osc.start(now);
+          osc.stop(now + duration + 0.03);
+        }
+
+        playBGMStep(track, step) {
+          if (!this.ctx || !this.masterGain) return;
+          const isWaltz = track.style === 'waltz';
+          const barLen = isWaltz ? 6 : 8;
+          const bar = Math.floor(step / barLen);
+          const inBar = step % barLen;
+          const chord = track.chords[bar];
+
+          // Rhythm section (Strictly soft kick + woody rim, zero noise/hats)
+          if (track.style === 'cafepop') {
+            if (inBar === 0 || inBar === 4) this.playSoftKick(0.072);
+            if (inBar === 2 || inBar === 6) this.playWoodRim(0.024);
+          } else if (track.style === 'bossa') {
+            if (inBar === 0 || inBar === 3 || inBar === 6) this.playWoodRim(0.022);
+            if (inBar === 0 || inBar === 4) this.playSoftKick(0.062);
+          } else if (track.style === 'parade' || track.style === 'finale') {
+            if (inBar === 0 || inBar === 4) this.playSoftKick(0.078);
+            if (inBar === 2 || inBar === 6) this.playWoodRim(0.026);
+          } else if (track.style === 'swing') {
+            if (inBar === 0 || inBar === 4) this.playSoftKick(0.055);
+            if (inBar === 2 || inBar === 6) this.playWoodRim(0.028);
+          } else if (track.style === 'sparkle' || track.style === 'lounge') {
+            if (inBar === 0) this.playSoftKick(0.048);
+          }
+
+          // Bass Line
+          const bNote = track.bass[step];
+          if (bNote > 0) {
+            this.playBass(this.midiToFreq(bNote), isWaltz ? 0.65 : 0.34, isWaltz ? 0.072 : 0.068);
+          }
+
+          // Electric Piano / Pad Chords
+          if (chord) {
+            if (isWaltz) {
+              if (inBar === 2 || inBar === 4) {
+                chord.forEach((n) => this.playEP(this.midiToFreq(n), 0.38, 0.015));
+              }
+            } else if (track.style === 'lounge' || track.style === 'finale') {
+              if (inBar === 0) {
+                chord.forEach((n) => this.playEP(this.midiToFreq(n), 1.45, 0.015));
+              }
+            } else {
+              if (inBar === 0 || inBar === 4) {
+                chord.forEach((n) => this.playEP(this.midiToFreq(n), 0.55, 0.014));
+              }
+            }
+          }
+
+          // Counter-melody (Marimba / EP subtle sparkle)
+          const cNote = track.counter && track.counter[step];
+          if (cNote > 0) {
+            this.playMarimba(this.midiToFreq(cNote), 0.24, 0.02);
+          }
+
+          // Main Melody (Matched to stage genre)
+          const mNote = track.melody[step];
+          if (mNote > 0) {
+            const mf = this.midiToFreq(mNote);
+            if (track.style === 'cafepop') {
+              this.playEP(mf, 0.42, 0.036);
+            } else if (track.style === 'bossa') {
+              this.playFlute(mf, 0.44, 0.036);
+            } else if (track.style === 'sparkle') {
+              this.playBell(mf, 0.55, 0.038);
+            } else if (track.style === 'waltz') {
+              this.playBell(mf, 0.62, 0.036);
+            } else if (track.style === 'parade') {
+              this.playMarimba(mf, 0.3, 0.046);
+            } else if (track.style === 'swing') {
+              this.playEP(mf, 0.36, 0.038);
+            } else if (track.style === 'lounge') {
+              this.playFlute(mf, 0.58, 0.034);
+            } else if (track.style === 'finale') {
+              this.playBell(mf, 0.62, 0.038);
+              this.playFlute(mf, 0.45, 0.022);
+            }
+          }
+        }
+
+        // ---- Harmonized Rich Sound Effects (SFX) ----
+        playTone(freq, type = 'sine', duration = 0.14, gainVal = 0.11, delay = 0) {
           if (!this.enabled) return;
           this.ensureContext();
-          if (!this.ctx) return;
+          if (!this.ctx || !this.masterGain) return;
           try {
             const now = this.ctx.currentTime + delay;
             const osc = this.ctx.createOscillator();
             const gain = this.ctx.createGain();
             osc.type = type;
             osc.frequency.setValueAtTime(freq, now);
-            gain.gain.setValueAtTime(0.001, now);
-            gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
-            gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(gainVal, now + 0.012);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
             osc.connect(gain);
-            gain.connect(this.ctx.destination);
+            gain.connect(this.masterGain);
             osc.start(now);
             osc.stop(now + duration + 0.02);
           } catch (e) {}
         }
 
         playSelect() {
-          this.playTone(620, 'sine', 0.08, 0.09);
+          this.playTone(659.25, 'sine', 0.08, 0.08);
         }
 
         playSwap() {
-          this.playTone(360, 'triangle', 0.11, 0.1);
-          this.playTone(480, 'triangle', 0.11, 0.09, 0.05);
+          this.playTone(392.0, 'triangle', 0.09, 0.08);
+          this.playTone(523.25, 'sine', 0.11, 0.08, 0.04);
         }
 
         playInvalid() {
-          this.playTone(210, 'sawtooth', 0.12, 0.07);
-          this.playTone(165, 'sawtooth', 0.14, 0.07, 0.07);
+          this.playTone(220, 'triangle', 0.1, 0.07);
+          this.playTone(174.6, 'triangle', 0.12, 0.07, 0.06);
         }
 
         playMatch(combo = 1) {
-          const scale = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.5];
-          const base = scale[Math.min(combo - 1, scale.length - 1)];
-          this.playTone(base, 'triangle', 0.18, 0.14);
-          this.playTone(base * 1.25, 'sine', 0.22, 0.11, 0.04);
+          const maj7Scale = [523.25, 587.33, 659.25, 783.99, 880.0, 987.77, 1046.5, 1318.5];
+          const base = maj7Scale[Math.min(combo - 1, maj7Scale.length - 1)];
+          this.playTone(base, 'sine', 0.22, 0.12);
+          this.playTone(base * 1.25, 'triangle', 0.24, 0.09, 0.035);
           if (combo >= 2) {
-            this.playTone(base * 1.5, 'sine', 0.26, 0.12, 0.08);
+            this.playTone(base * 1.5, 'sine', 0.28, 0.1, 0.07);
           }
         }
 
         playSpecialCreate() {
-          [587.33, 783.99, 1046.5, 1318.5].forEach((f, i) => {
-            this.playTone(f, 'triangle', 0.18, 0.11, i * 0.045);
+          [523.25, 659.25, 783.99, 987.77, 1046.5].forEach((f, i) => {
+            this.playTone(f, 'sine', 0.26, 0.09, i * 0.045);
           });
         }
 
         playExplosion() {
-          this.playTone(130, 'sawtooth', 0.32, 0.18);
-          this.playTone(92, 'square', 0.36, 0.15, 0.03);
-          this.playTone(440, 'triangle', 0.24, 0.12, 0.05);
+          this.playTone(130, 'triangle', 0.34, 0.18);
+          this.playTone(88, 'sine', 0.38, 0.16, 0.03);
+          this.playTone(523.25, 'sine', 0.24, 0.1, 0.05);
         }
 
         playIceBreak() {
-          this.playTone(1250, 'sine', 0.09, 0.11);
-          this.playTone(1680, 'triangle', 0.11, 0.09, 0.03);
+          this.playTone(1318.5, 'sine', 0.11, 0.1);
+          this.playTone(1760.0, 'sine', 0.14, 0.08, 0.03);
         }
 
         playRibbonCollect() {
-          [659.25, 880.0, 1174.66, 1567.98].forEach((f, i) => {
-            this.playTone(f, 'sine', 0.2, 0.13, i * 0.05);
+          [523.25, 659.25, 783.99, 987.77, 1318.5].forEach((f, i) => {
+            this.playTone(f, 'sine', 0.28, 0.11, i * 0.05);
           });
         }
 
         playHint() {
-          this.playTone(987.77, 'sine', 0.14, 0.06);
-          this.playTone(1318.51, 'sine', 0.18, 0.06, 0.08);
+          this.playTone(987.77, 'sine', 0.14, 0.055);
+          this.playTone(1318.51, 'sine', 0.18, 0.055, 0.08);
         }
 
         playCrash() {
-          this.playTone(110, 'sawtooth', 0.45, 0.2);
-          this.playTone(155, 'square', 0.4, 0.16, 0.05);
-          this.playTone(523.25, 'triangle', 0.25, 0.13, 0.25);
-          this.playTone(783.99, 'triangle', 0.3, 0.14, 0.34);
+          this.playTone(110, 'triangle', 0.45, 0.2);
+          this.playTone(155, 'sine', 0.4, 0.16, 0.05);
+          this.playTone(523.25, 'sine', 0.28, 0.12, 0.24);
+          this.playTone(783.99, 'sine', 0.34, 0.12, 0.32);
         }
 
         playClear(isFinale = false) {
           const notes = isFinale
-            ? [523.25, 659.25, 783.99, 1046.5, 987.77, 1046.5, 1318.5, 1567.98]
-            : [523.25, 659.25, 783.99, 1046.5];
+            ? [523.25, 659.25, 783.99, 987.77, 1046.5, 1318.5, 1567.98]
+            : [523.25, 659.25, 783.99, 987.77, 1046.5];
           notes.forEach((f, i) => {
-            this.playTone(f, 'triangle', 0.28, 0.15, i * 0.09);
+            this.playTone(f, 'sine', 0.36, 0.12, i * 0.085);
           });
         }
 
         playGameOver() {
           [440, 392, 349.23, 293.66].forEach((f, i) => {
-            this.playTone(f, 'sawtooth', 0.25, 0.09, i * 0.12);
+            this.playTone(f, 'triangle', 0.26, 0.09, i * 0.12);
           });
         }
       }
 
-      const sound = new SoundEngine();
+      const sound = new RichMusicEngine();
 
       // =========================================================
       // 2. ORIGINAL 6 CHOCOLAT CHARACTERS (CUSTOM SVGs)
@@ -991,7 +1826,7 @@
         sweet: {
           key: 'sweet',
           label: '🌸 あまあま',
-          shortLabel: '🌸 あまあま',
+          shortLabel: '🌸あま',
           desc: '連鎖が起きやすく遊びやすいモード（手数+3・スコア ×0.9）',
           clusterBias: 0.34,
           antiClusterBias: 0,
@@ -1001,7 +1836,7 @@
         standard: {
           key: 'standard',
           label: '🍫 スタンダード',
-          shortLabel: '🍫 標準',
+          shortLabel: '🍫標準',
           desc: '連鎖と手ごたえの標準バランス（スコア ×1.0）',
           clusterBias: 0.12,
           antiClusterBias: 0,
@@ -1011,7 +1846,7 @@
         bitter: {
           key: 'bitter',
           label: '🔥 ビター',
-          shortLabel: '🔥 ビター',
+          shortLabel: '🔥ビタ',
           desc: '偶然の連鎖が控えめな腕試しモード（スコア ×1.25）',
           clusterBias: 0,
           antiClusterBias: 0.45,
@@ -1023,7 +1858,7 @@
       // =========================================================
       // 5. GAME STATE & PERSISTENCE
       // =========================================================
-      const STORAGE_KEY = 'melty_chocolat_v3_2_7x7_save';
+      const STORAGE_KEY = 'melty_chocolat_v3_6_new_music_save';
 
       let saveState = {
         unlockedStage: 1,
@@ -1035,7 +1870,7 @@
       };
 
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('melty_chocolat_v3_2_7x7_save');
         if (raw) {
           const parsed = JSON.parse(raw);
           saveState = { ...saveState, ...parsed };
@@ -1088,7 +1923,7 @@
       let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
       // =========================================================
-      // 6. DECORATIVE BACKGROUND PARTICLES & DEXTERITY HELPERS
+      // 6. DECORATIVE BACKGROUND PARTICLES & DEX HELPERS
       // =========================================================
       function initBgParticles() {
         const container = document.getElementById('bg-decor');
@@ -1628,6 +2463,8 @@
         const p1 = board[r1] && board[r1][c1];
         if (!p1 || wallGrid[r1][c1]) return;
 
+        sound.ensureContext();
+        sound.startBGM();
         resetIdleTimer();
         const gen = ++runGen;
 
@@ -2289,15 +3126,17 @@
               openStageSelectModal();
             };
           } else {
+            const nextId = currentStageId + 1;
+            const nextTrack = sound.tracks[sound.getTrackIndexForStage(nextId)];
             badge.textContent = `STAGE ${currentStageId} CLEAR!`;
             title.textContent = 'ステージクリア！';
             starsEl.textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
             starsEl.className = 'text-3xl my-2 tracking-widest text-amber-500';
-            msgEl.innerHTML = `目標＆注文ノルマ達成！<br>のこり手数ボーナス +${moveBonus.toLocaleString()} pts`;
-            nextBtn.textContent = `次のステージへ（ST.${currentStageId + 1}） ▶`;
+            msgEl.innerHTML = `目標＆注文ノルマ達成！<br>のこり手数ボーナス +${moveBonus.toLocaleString()} pts<br><span class="text-[#1b2a4a] font-black">🎵 次面BGM：「${nextTrack.name}」</span>`;
+            nextBtn.textContent = `次のステージへ（ST.${nextId}） ▶`;
             nextBtn.onclick = () => {
               modal.classList.add('hidden');
-              startStage(currentStageId + 1);
+              startStage(nextId);
             };
           }
         } else {
@@ -2322,12 +3161,26 @@
       function updateHUD() {
         const stageCfg = STAGES[currentStageId - 1];
         const diff = DIFFICULTIES[saveState.difficulty] || DIFFICULTIES.standard;
+        const track = sound.getCurrentTrack();
 
         document.getElementById('hud-stage-badge').textContent = `ST.${currentStageId}/8`;
         document.getElementById('hud-stage-name').textContent = stageCfg.name;
         document.getElementById('hud-diff-pill').textContent = diff.shortLabel;
-        document.getElementById('hud-dex-count').textContent = `${saveState.unlockedDex.length}/${CHOCO_TYPES.length}`;
+        document.getElementById('hud-bgm-btn').textContent = sound.bgmEnabled ? '🎵' : '🔕';
+        document.getElementById('hud-bgm-btn').style.opacity = sound.bgmEnabled ? '1' : '0.55';
         document.getElementById('hud-sound-btn').textContent = sound.enabled ? '🔊' : '🔇';
+        document.getElementById('hud-dex-count').textContent = `${saveState.unlockedDex.length}/${CHOCO_TYPES.length}`;
+
+        const badgeEl = document.getElementById('hud-bgm-badge');
+        const areaEl = document.getElementById('hud-bgm-area');
+        if (badgeEl) {
+          badgeEl.textContent = sound.bgmEnabled
+            ? `🎵 ${track.name}（${track.genre}）`
+            : `🔕 BGM OFF（${track.shortName}）`;
+        }
+        if (areaEl) {
+          areaEl.textContent = track.areaLabel;
+        }
 
         const bestVal = Math.max(score, saveState.stageBest[currentStageId] || 0);
         document.getElementById('hud-best').textContent = bestVal.toLocaleString();
@@ -2525,7 +3378,6 @@
         const h = ROWS * cellSize;
         ctx.clearRect(0, 0, w, h);
 
-        // 1. Draw Rounded Chocolate Checkerboard Cells
         const pad = 1.5;
         const cellRadius = Math.max(6, cellSize * 0.14);
         for (let r = 0; r < ROWS; r++) {
@@ -2558,7 +3410,6 @@
           ctx.restore();
         }
 
-        // 2. Update & Draw Pieces with Cream Circular Backing Discs
         const lerpRate = 0.28 * timeScale;
         const pieceRadius = cellSize * 0.455;
         for (let r = 0; r < ROWS; r++) {
@@ -2584,7 +3435,6 @@
             ctx.translate(p.x, p.y);
             ctx.scale(p.scale * pulseScale, p.scale * pulseScale);
 
-            // Golden Hint Aura Ring
             if (isHinted) {
               const glowAlpha = 0.5 + 0.45 * Math.sin(now * 0.008);
               ctx.beginPath();
@@ -2604,7 +3454,6 @@
               ctx.fill();
             }
 
-            // Selected Highlight Ring
             if (selectedCell && selectedCell.r === r && selectedCell.c === c) {
               ctx.beginPath();
               ctx.arc(0, 0, pieceRadius + 3.2, 0, Math.PI * 2);
@@ -2623,7 +3472,6 @@
               ctx.stroke();
               drawRibbonSVG(0, 0, cellSize);
             } else {
-              // Cream / Special Circular Backing Disc
               ctx.beginPath();
               ctx.arc(0, 0, pieceRadius, 0, Math.PI * 2);
               if (p.special === 'crown') {
@@ -2660,7 +3508,6 @@
                 ctx.drawImage(img, -drawSize / 2, -drawSize / 2, drawSize, drawSize);
               }
 
-              // Movable Crown Emblem
               if (p.special === 'crown') {
                 ctx.fillStyle = '#fff9db';
                 ctx.strokeStyle = '#8c583a';
@@ -2706,7 +3553,6 @@
           }
         }
 
-        // 3. Beams & Shockwaves
         for (let i = beams.length - 1; i >= 0; i--) {
           const b = beams[i];
           ctx.save();
@@ -2732,7 +3578,6 @@
           if (b.alpha <= 0) beams.splice(i, 1);
         }
 
-        // 4. Particles
         for (let i = particles.length - 1; i >= 0; i--) {
           const pt = particles[i];
           pt.x += pt.vx;
@@ -2752,7 +3597,6 @@
           ctx.restore();
         }
 
-        // 5. Floating Score Popups
         for (let i = floatingTexts.length - 1; i >= 0; i--) {
           const ft = floatingTexts[i];
           ft.y += ft.vy;
@@ -2773,7 +3617,6 @@
           ctx.restore();
         }
 
-        // 6. Screen Flash
         if (screenFlash > 0) {
           ctx.save();
           ctx.fillStyle = `rgba(255, 248, 220, ${screenFlash * 0.45})`;
@@ -2801,6 +3644,8 @@
       }
 
       function onBoardDown(e) {
+        sound.ensureContext();
+        sound.startBGM();
         if (isBusy || stageCleared || isGameOver) return;
         const info = getCellFromEvent(e);
         if (!info) return;
@@ -2883,10 +3728,15 @@
       // 16. STAGE LIFECYCLE & MODALS
       // =========================================================
       function startStage(stageId) {
+        sound.ensureContext();
+
         const clampedId = Math.max(1, Math.min(STAGES.length, stageId));
         currentStageId = clampedId;
         const stageCfg = STAGES[clampedId - 1];
         const diff = DIFFICULTIES[saveState.difficulty] || DIFFICULTIES.standard;
+
+        sound.setTrackForStage(clampedId);
+        sound.startBGM();
 
         runGen++;
         isBusy = false;
@@ -2950,6 +3800,7 @@
           const unlocked = st.id <= maxPlayable;
           const stars = saveState.stageStars[st.id] || 0;
           const best = saveState.stageBest[st.id] || 0;
+          const stTrack = sound.tracks[sound.getTrackIndexForStage(st.id)];
           const badges =
             st.gimmicks.length > 0
               ? st.gimmicks
@@ -2976,6 +3827,7 @@
                 </div>
                 <div class="flex flex-wrap items-center gap-1 mt-1">
                   ${badges}
+                  <span class="px-1.5 py-0.5 rounded bg-[#fff3d6] border border-[#e0c198] text-[#7a4420] text-[9px] font-extrabold">🎵 ${stTrack.name}</span>
                   ${best > 0 ? `<span class="text-[10px] font-bold text-[#8c522b] ml-1">BEST: ${best.toLocaleString()}</span>` : ''}
                 </div>
               </div>
@@ -3040,6 +3892,7 @@
       function bindUIEvents() {
         document.querySelectorAll('.diff-btn').forEach((btn) => {
           btn.onclick = () => {
+            sound.ensureContext();
             sound.playSelect();
             saveState.difficulty = btn.dataset.diff;
             persistSave();
@@ -3050,22 +3903,25 @@
 
         document.getElementById('btn-start-game').onclick = () => {
           sound.ensureContext();
-          sound.playSelect();
           const startTarget = Math.min(STAGES.length, saveState.unlockedStage || 1);
+          sound.playSelect();
           startStage(startTarget);
         };
 
         document.getElementById('btn-open-stages').onclick = () => {
+          sound.ensureContext();
           sound.playSelect();
           openStageSelectModal();
         };
 
         document.getElementById('btn-open-dex').onclick = () => {
+          sound.ensureContext();
           sound.playSelect();
           openDexModal();
         };
 
         document.getElementById('btn-open-help').onclick = () => {
+          sound.ensureContext();
           sound.playSelect();
           document.getElementById('modal-help').classList.remove('hidden');
         };
@@ -3103,15 +3959,27 @@
           updateHUD();
         };
 
-        document.getElementById('hud-dex-btn').onclick = () => {
+        document.getElementById('btn-next-bgm').onclick = () => {
+          sound.nextTrackPreview();
           sound.playSelect();
-          openDexModal();
+          updateHUD();
+        };
+
+        document.getElementById('hud-bgm-btn').onclick = () => {
+          sound.toggleBGM();
+          if (sound.enabled) sound.playSelect();
+          updateHUD();
         };
 
         document.getElementById('hud-sound-btn').onclick = () => {
           sound.enabled = !sound.enabled;
           if (sound.enabled) sound.playSelect();
           updateHUD();
+        };
+
+        document.getElementById('hud-dex-btn').onclick = () => {
+          sound.playSelect();
+          openDexModal();
         };
 
         document.getElementById('hud-help-btn').onclick = () => {
@@ -3168,7 +4036,8 @@
       var badge=document.getElementById('result-badge').textContent.trim();
       var score=document.getElementById('result-score').textContent.trim();
       var stage=document.getElementById('hud-stage-badge').textContent.trim();
-      var txt='メルティ・ショコラワールド v3.2\n'+title+'（'+stage+'／'+badge+'）\n獲得スコア '+score+'\nhttps://itsukiaida.github.io/melty-chocolat/';
+      var track=document.getElementById('hud-bgm-badge').textContent.trim();
+      var txt='メルティ・ショコラワールド v3.6\n'+title+'（'+stage+'／'+badge+'）\n獲得スコア '+score+'\n'+track+'\nhttps://itsukiaida.github.io/melty-chocolat/';
       function done(){ btn.textContent='コピーしました'; setTimeout(function(){btn.textContent='📋 結果をコピーする';},1600); }
       if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, done); }
       else { var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta); done(); }
